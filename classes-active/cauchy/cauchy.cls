@@ -11,6 +11,8 @@
 \DeclareOption{final}{\PassOptionsToClass{\CurrentOption}{article}} % default (in the article cls)
 \DeclareOption{fleqn}{\PassOptionsToClass{\CurrentOption}{article}}
 \DeclareOption{leqno}{\PassOptionsToClass{\CurrentOption}{article}}
+\DeclareOption{a4paper}{\PassOptionsToClass{\CurrentOption}{article}}
+\DeclareOption{letterpaper}{\PassOptionsToClass{\CurrentOption}{article}}
 \DeclareOption*{\ClassError{cauchy}{Unknown Option: '\CurrentOption'}{}}
 
 % Indentation options
@@ -36,12 +38,12 @@
   nomarginpar,
   includeall,
   top=14mm,
-  bottom=22mm,
+  bottom=20mm,
   left=29mm,
   right=29mm,
   headheight=7mm,
   headsep=6mm,
-  footskip=9mm,
+  footskip=10mm,
   ]{geometry}
 
 %------------------------------------------------------------
@@ -53,7 +55,6 @@
 \RequirePackage[\@@docindent]{parskip}
 \RequirePackage{setspace}
 \RequirePackage{microtype}
-\RequirePackage[british]{babel}
 
 \setstretch{1.1} % increased line spacing
 
@@ -207,16 +208,19 @@
 % BIBLIOGRAPHY/REFERENCES
 %------------------------------------------------------------
 \RequirePackage[square,numbers,comma,sort&compress]{natbib}
-\bibliographystyle{aip}
 \let\openbox\relax
-
-\renewcommand{\refname}{Bibliography}
 
 %------------------------------------------------------------
 % GLOBAL SNIPPETS
 %------------------------------------------------------------
 \renewenvironment{quote}{\begin{adjustwidth}{20mm}{20mm}}{\end{adjustwidth}}
 \newenvironment{widetext}{\begin{adjustwidth}{-12mm}{-12mm}}{\end{adjustwidth}}
+
+\newcommand{\missing}[2][alertred]{{\color{#1}#2}}
+\newcommand{\comment}[2][citegreen]{{\color{#1}#2}}
+
+\RequirePackage{mdframed}
+\newmdenv[hidealllines=true, backgroundcolor=boxgray, skipabove=10pt, skipbelow=10pt, innerleftmargin=8pt, innerrightmargin=8pt, innertopmargin=10pt, innerbottommargin=10pt]{colbox}
 
 %------------------------------------------------------------
 % LISTS

@@ -11,6 +11,8 @@
 \DeclareOption{final}{\PassOptionsToClass{\CurrentOption}{article}} % default (in the article cls)
 \DeclareOption{fleqn}{\PassOptionsToClass{\CurrentOption}{article}}
 \DeclareOption{leqno}{\PassOptionsToClass{\CurrentOption}{article}}
+\DeclareOption{a4paper}{\PassOptionsToClass{\CurrentOption}{article}}
+\DeclareOption{letterpaper}{\PassOptionsToClass{\CurrentOption}{article}}
 \DeclareOption*{\ClassError{penrose}{Unknown Option: '\CurrentOption'}{}}
 
 \ProcessOptions\relax
@@ -49,7 +51,6 @@
 \RequirePackage{setspace}
 \RequirePackage{parskip}
 \RequirePackage{microtype}
-\RequirePackage[british]{babel}
 
 \setstretch{1.1} % increased line spacing
 
@@ -172,15 +173,15 @@
   \begin{adjustwidth}{-13mm}{-13mm}
     \centering
     {\Large\bfseries\utitle\par}
-    \IfBlankTF{\usubtitle}{}{\vspace{0.2em}{\large\usubtitle\par}}
+    \IfBlankTF{\usubtitle}{}{\vspace{0.2em}{\usubtitle\par}}
     \ifnum\value{internal@authcount}>0
-      \vspace{0.2em}{\internal@renderauthors\par}
+      \par\vspace{0.2em}{\internal@renderauthors}
     \fi
     \ifnum\value{internal@affilcount}>0
-      \vspace{0.2em}{\itshape\internal@renderaffils\par}%
+      \par\vspace{-0.25em}{\internal@renderaffils}%
     \fi
-    \IfBlankTF{\udate}{}{\vspace{0.2em}{\udate\par}}
-    \vspace{0.75em}
+    \IfBlankTF{\udate}{}{\par{\udate\par}}
+    \vspace{0.8em}
   \end{adjustwidth}
   \endgroup
 }
@@ -239,14 +240,16 @@
 % BIBLIOGRAPHY/REFERENCES
 %------------------------------------------------------------
 \RequirePackage[square,numbers,comma,sort&compress]{natbib}
-\bibliographystyle{aip}
 \let\openbox\relax
 
 %------------------------------------------------------------
-% ADDITIONAL ENVIRONMENTS
+% ADDITIONAL ENVIRONMENTS & COMMANDS
 %------------------------------------------------------------
 \renewenvironment{quote}{\begin{adjustwidth}{13mm}{13mm}}{\end{adjustwidth}}
 \newenvironment{widetext}{\begin{adjustwidth}{-13mm}{-13mm}}{\end{adjustwidth}}
+
+\newcommand{\missing}[2][alertred]{{\color{#1}#2}}
+\newcommand{\comment}[2][citegreen]{{\color{#1}#2}}
 
 \RequirePackage{mdframed}
 \newmdenv[hidealllines=true, backgroundcolor=boxgray, skipabove=10pt, skipbelow=10pt, innerleftmargin=8pt, innerrightmargin=8pt, innertopmargin=10pt, innerbottommargin=10pt]{colbox}

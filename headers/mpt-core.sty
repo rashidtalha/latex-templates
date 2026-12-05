@@ -133,12 +133,15 @@
 
 % Topological Operators
 \newcommand{\interior}[1]{\mathrm{Int}_{#1}}
-\newcommand{\exterior}[1]{\mathrm{Ext}_{#1}}
-\newcommand{\closure}[1]{\mathrm{Cl}_{#1}}
-\newcommand{\frontier}[1]{\mathrm{Fr}_{#1}}
-\newcommand{\boundary}{\partial}
 \newcommand{\varinterior}[1]{{#1}^{\circ}}
+
+\newcommand{\closure}[1]{\mathrm{Cl}_{#1}}
 \newcommand{\varclosure}[1]{\overline{#1}}
+
+\newcommand{\exterior}[1]{\mathrm{Ext}_{#1}}
+\newcommand{\boundary}{\partial}
+
+\newcommand{\frontier}[1]{\mathrm{Fr}_{#1}} % deprecated (for compatability only)
 
 %------------------------------------------------------------
 % OPERATORS, RELATIONS
@@ -215,12 +218,9 @@
 \newcommand{\Id}{\mathrm{Id}} % Identity element/map (another one)
 
 \newcommand{\Der}{\mathrm{Der}}
-% \newcommand{\pt}{\{\mathrm{pt}\}} % Point
 \DeclareDocumentCommand{\pt}{s}{\IfBooleanTF{#1}{\mathrm{pt}}{\{\mathrm{pt}\}}} % Point
 
-%-------------------------------------------------------------
+%------------------------------------------------------------
 % GENERAL MACROS
-%-------------------------------------------------------------
-\newcommand{\missing}[2][alertred]{{\color{#1}#2}}
-\newcommand{\comment}[2][citegreen]{{\color{#1}#2}}
+%------------------------------------------------------------
 \newcommand{\keyword}[1]{\textsf{#1}}

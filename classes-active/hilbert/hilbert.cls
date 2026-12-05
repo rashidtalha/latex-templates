@@ -61,7 +61,7 @@
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[T1]{fontenc}
 
-\usepackage[semibold,scale=.9]{sourcesanspro}
+\usepackage[semibold,scale=.9]{sourcesans}
 \usepackage[osf]{libertine}
 \usepackage[libertine]{newtxmath}
 \usepackage{inconsolata}
@@ -95,7 +95,7 @@
 \DeclareDocumentCommand{\title}{om}{
   \IfValueTF{#1}{\newcommand{\ushorttitle}{#1}}{\newcommand{\ushorttitle}{#2}}
   \newcommand{\utitle}{#2}
-  \renewcommand{\@title}{#1}
+  \renewcommand{\@title}{#2}
 }
 
 \DeclareDocumentCommand{\author}{m}{
