@@ -1,6 +1,6 @@
-%------------------------------------------------------------
+%---------------------------------------------------------
 % INITIALIZING & HANDLING CLASS OPTIONS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{cauchy}[2026/05/03 v2 Simple article class for longer reports, theses, etc]
 
@@ -23,33 +23,32 @@
 \ProcessOptions\relax
 \LoadClass{article} % Base class: article
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % GENERAL HANDY PACKAGES
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage[strict]{changepage}
 \RequirePackage{etoolbox}
 \RequirePackage{calc}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % STANDARD PAGE LAYOUT
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage[
   a4paper,
   nomarginpar,
   includeall,
   top=14mm,
-  bottom=20mm,
+  bottom=23mm,
   left=29mm,
   right=29mm,
-  headheight=7mm,
-  headsep=6mm,
-  footskip=10mm,
+  headheight=6mm,
+  headsep=8mm,
+  footskip=15mm,
   ]{geometry}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % GLOBAL TYPOGRAPHY
-%------------------------------------------------------------
-% \RequirePackage[utf8]{inputenc}
+%---------------------------------------------------------
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern}
 \RequirePackage[\@@docindent]{parskip}
@@ -58,9 +57,9 @@
 
 \setstretch{1.1} % increased line spacing
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % COLOURS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{xcolor}
 \definecolor{alertred}{RGB}{204, 37, 41}
 \definecolor{linkblue}{RGB}{0, 86, 179}
@@ -73,9 +72,9 @@
 \definecolor{slategray}{RGB}{127, 140, 141}
 \definecolor{boxgray}{RGB}{233, 233, 233}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % CLASS WIDE COMMON SETUP: DOCUMENT INFORMATION COMMANDS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \DeclareDocumentCommand{\title}{om}{
   \IfValueTF{#1}{\newcommand{\ushorttitle}{#1}}{\newcommand{\ushorttitle}{#2}}
   \newcommand{\utitle}{#2}
@@ -87,18 +86,18 @@
   \renewcommand{\@author}{#1}
 }
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % MAIN TITLE DESIGN & ABSTRACT
-%------------------------------------------------------------
+%---------------------------------------------------------
 \renewcommand{\maketitle}{} % the title page is given separately
 
 \RenewDocumentEnvironment{abstract}{O{Abstract.}}
   {\begin{adjustwidth}{13mm}{13mm}\IfBlankTF{#1}{}{\textbf{#1}\enspace}\ignorespaces}
   {\end{adjustwidth}\vspace{0.75em}}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % HEADER & FOOTER
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{fancyhdr}
 \renewcommand{\sectionmark}[1]{\markright{{#1}}}
 \renewcommand{\subsectionmark}[1]{}
@@ -121,9 +120,9 @@
 % Activating the default header-footer style
 \pagestyle{hf-general}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % FOOTNOTE HANDLING
-%------------------------------------------------------------
+%---------------------------------------------------------
 \renewcommand{\@makefntext}[1]{%
   \setlength{\parindent}{1.5em}\parskip\z@%
   \let\nextpar\relax%
@@ -145,15 +144,15 @@
   \endgroup
 }
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % TABLE OF CONTENTS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{etoc}
 \etocsettocdepth{subsection}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % HEADINGS: SECTIONS, SUBSECTIONS, ...
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{titlesec}
 \newcommand{\sectionbreak}{\clearpage}
 
@@ -184,9 +183,9 @@
   \let\chaptername\appendixname
 }
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % FRONT-, MAIN-, BACK- MATTERS BEHAVIOUR
-%------------------------------------------------------------
+%---------------------------------------------------------
 \newcommand{\frontmatter}{
   \pagestyle{hf-front}
   \pagenumbering{roman}
@@ -204,15 +203,15 @@
   \clearpage
 }
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % BIBLIOGRAPHY/REFERENCES
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage[square,numbers,comma,sort&compress]{natbib}
 \let\openbox\relax
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % GLOBAL SNIPPETS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \renewenvironment{quote}{\begin{adjustwidth}{20mm}{20mm}}{\end{adjustwidth}}
 \newenvironment{widetext}{\begin{adjustwidth}{-12mm}{-12mm}}{\end{adjustwidth}}
 
@@ -222,18 +221,18 @@
 \RequirePackage{mdframed}
 \newmdenv[hidealllines=true, backgroundcolor=boxgray, skipabove=10pt, skipbelow=10pt, innerleftmargin=8pt, innerrightmargin=8pt, innertopmargin=10pt, innerbottommargin=10pt]{colbox}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % LISTS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{enumitem}
 
 \setlist[itemize,1]{label=$\bullet$}
 \setlist[itemize,2]{leftmargin=6mm}
 \setlist[itemize,3]{leftmargin=6mm, label=$\ast$}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % TABLES
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{booktabs,tabularx}
 
 \newcolumntype{C}{>{\centering\arraybackslash}X}
@@ -246,9 +245,9 @@
 
 \newcommand{\ra}[1]{\renewcommand{\arraystretch}{#1}}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % CAPTIONS & HYPERLINKS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage[font=small,labelfont=bf,labelsep=endash]{caption}
 
 \RequirePackage{hyperref}

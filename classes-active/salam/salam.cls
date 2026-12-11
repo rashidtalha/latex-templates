@@ -1,6 +1,6 @@
-%------------------------------------------------------------
+%---------------------------------------------------------
 % INITIALIZING & HANDLING CLASS OPTIONS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{salam}[2026/06/26 v2 Personalised, customizable, clean article class]
 
@@ -18,17 +18,16 @@
 \ProcessOptions\relax
 \LoadClass{article} % Base class: article
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % GENERAL HANDY PACKAGES
-%------------------------------------------------------------
-% \RequirePackage{xparse}
+%---------------------------------------------------------
 \RequirePackage[strict]{changepage}
 \RequirePackage{etoolbox}
 \RequirePackage{calc}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % STANDARD PAGE LAYOUT
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage[
   a4paper,
   includeall,
@@ -43,10 +42,9 @@
   marginparsep=6mm,
   ]{geometry}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % GLOBAL TYPOGRAPHY
-%------------------------------------------------------------
-% \RequirePackage[utf8]{inputenc}
+%---------------------------------------------------------
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern}
 \RequirePackage{setspace}
@@ -55,9 +53,9 @@
 
 \setstretch{1.1} % increased line spacing
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % COLOURS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{xcolor}
 \definecolor{alertred}{RGB}{204, 37, 41}
 \definecolor{linkblue}{RGB}{0, 86, 179}
@@ -70,9 +68,9 @@
 \definecolor{slategray}{RGB}{127, 140, 141}
 \definecolor{boxgray}{RGB}{233, 233, 233}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % AUTHOR & AFFILIATION SYSTEM (INTERNAL WRAPPERS)
-%------------------------------------------------------------
+%---------------------------------------------------------
 \newcounter{internal@authcount}
 \newcounter{internal@affilcount}
 
@@ -116,9 +114,9 @@
   \internal@renderaffil{\theinternal@affilcount}\par%
 }
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % CLASS WIDE COMMON SETUP: DOCUMENT INFORMATION COMMANDS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \newcommand{\utitle}{\PackageWarning{salam}{Title not set!}}
 \newcommand{\ushorttitle}{}
 \newcommand{\usubtitle}{}
@@ -165,9 +163,9 @@
   \gdef\@date{#1}
 }
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % MAIN TITLE DESIGN & ABSTRACT
-%------------------------------------------------------------
+%---------------------------------------------------------
 \renewcommand{\maketitle}{%
   \begingroup
   \thispagestyle{hf-first}
@@ -190,9 +188,9 @@
   {\par\IfBlankTF{#1}{}{\textbf{#1}\enspace}\ignorespaces}
   {\par\vspace{0.75em}}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % HEADER & FOOTER
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{fancyhdr}
 % Header-Footer style for the first page
 \fancypagestyle{hf-first}{
@@ -203,7 +201,7 @@
 \fancypagestyle{hf-general}{
   \fancyhf{}
   \fancyheadoffset[R]{\marginparwidth+\marginparsep}
-  \fancyhead[L]{{\textsc\ushorttitle}}
+  \fancyhead[L]{{\slshape\ushorttitle}}
   \fancyhead[R]{{\textsc\thepage}}
   \renewcommand{\headrulewidth}{0.3pt}
 }
@@ -211,9 +209,9 @@
 % Activating the default header-footer style
 \pagestyle{hf-general}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % FOOTNOTE HANDLING
-%------------------------------------------------------------
+%---------------------------------------------------------
 \renewcommand{\@makefntext}[1]{%
   \setlength{\parindent}{1.5em}\parskip\z@%
   \let\nextpar\relax%
@@ -235,15 +233,15 @@
   \endgroup
 }
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % BIBLIOGRAPHY/REFERENCES
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage[square,numbers,comma,sort&compress]{natbib}
 \let\openbox\relax
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % ADDITIONAL ENVIRONMENTS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \renewenvironment{quote}{\begin{adjustwidth}{11mm}{11mm}}{\end{adjustwidth}}
 \newenvironment{widetext}{\begin{adjustwidth}{0mm}{-\marginparsep-\marginparwidth}}{\end{adjustwidth}}
 
@@ -253,18 +251,18 @@
 \RequirePackage{mdframed}
 \newmdenv[hidealllines=true, backgroundcolor=boxgray, skipabove=10pt, skipbelow=10pt, innerleftmargin=8pt, innerrightmargin=8pt, innertopmargin=10pt, innerbottommargin=10pt]{colbox}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % LISTS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{enumitem}
 
 \setlist[itemize,1]{label=$\bullet$}
 \setlist[itemize,2]{leftmargin=6mm}
 \setlist[itemize,3]{leftmargin=6mm, label=$\ast$}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % TABLES
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{booktabs,tabularx}
 
 \newcolumntype{C}{>{\centering\arraybackslash}X}
@@ -277,9 +275,9 @@
 
 \newcommand{\ra}[1]{\renewcommand{\arraystretch}{#1}}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % CAPTIONS & HYPERLINKS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage[font=small,labelfont=bf,labelsep=endash]{caption}
 
 \DeclareDocumentCommand{\umarginpar}{sm}{

@@ -1,6 +1,6 @@
-%------------------------------------------------------------
+%---------------------------------------------------------
 % INITIALIZING & HANDLING CLASS OPTIONS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{penrose}[2026/05/01 v2 Personalised, customizable, clean article class]
 
@@ -18,34 +18,32 @@
 \ProcessOptions\relax
 \LoadClass{article} % Base class: article
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % GENERAL HANDY PACKAGES
-%------------------------------------------------------------
-% \RequirePackage{xparse}
+%---------------------------------------------------------
 \RequirePackage[strict]{changepage}
 \RequirePackage{etoolbox}
 \RequirePackage{calc}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % STANDARD PAGE LAYOUT
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage[
   a4paper,
   nomarginpar,
   includeall,
   top=16mm,
-  bottom=20mm,
+  bottom=23mm,
   left=30mm,
   right=30mm,
-  headheight=7mm,
-  headsep=7mm,
-  footskip=10mm,
+  headheight=6mm,
+  headsep=8mm,
+  footskip=15mm
   ]{geometry}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % GLOBAL TYPOGRAPHY
-%------------------------------------------------------------
-% \RequirePackage[utf8]{inputenc}
+%---------------------------------------------------------
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern}
 \RequirePackage{setspace}
@@ -54,9 +52,9 @@
 
 \setstretch{1.1} % increased line spacing
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % COLOURS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{xcolor}
 \definecolor{alertred}{RGB}{204, 37, 41}
 \definecolor{linkblue}{RGB}{0, 86, 179}
@@ -69,9 +67,9 @@
 \definecolor{slategray}{RGB}{127, 140, 141}
 \definecolor{boxgray}{RGB}{233, 233, 233}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % AUTHOR & AFFILIATION SYSTEM (INTERNAL WRAPPERS)
-%------------------------------------------------------------
+%---------------------------------------------------------
 \newcounter{internal@authcount}
 \newcounter{internal@affilcount}
 
@@ -115,9 +113,9 @@
   \internal@renderaffil{\theinternal@affilcount}\par%
 }
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % CLASS WIDE COMMON SETUP: DOCUMENT INFORMATION COMMANDS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \newcommand{\utitle}{\PackageWarning{penrose}{Title not set!}}
 \newcommand{\ushorttitle}{}
 \newcommand{\usubtitle}{}
@@ -164,24 +162,24 @@
   \gdef\@date{#1}
 }
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % MAIN TITLE DESIGN & ABSTRACT
-%------------------------------------------------------------
+%---------------------------------------------------------
 \renewcommand{\maketitle}{%
   \begingroup
   \thispagestyle{hf-first}
   \begin{adjustwidth}{-13mm}{-13mm}
     \centering
     {\Large\bfseries\utitle\par}
-    \IfBlankTF{\usubtitle}{}{\vspace{0.2em}{\usubtitle\par}}
+    \IfBlankTF{\usubtitle}{}{\vspace{0.1em}{\usubtitle\par}}
     \ifnum\value{internal@authcount}>0
-      \par\vspace{0.2em}{\internal@renderauthors}
+      \par\vspace{0.35em}{\internal@renderauthors}
     \fi
     \ifnum\value{internal@affilcount}>0
-      \par\vspace{-0.25em}{\internal@renderaffils}%
+      \par\vspace{-0.3em}{\internal@renderaffils}%
     \fi
-    \IfBlankTF{\udate}{}{\par{\udate\par}}
-    \vspace{0.8em}
+    \IfBlankTF{\udate}{}{\par\vspace{0.2em}{\udate\par}}
+    \vspace{0.9em}
   \end{adjustwidth}
   \endgroup
 }
@@ -190,9 +188,9 @@
   {\begin{adjustwidth}{13mm}{13mm}\IfBlankTF{#1}{}{\textbf{#1}\enspace}\ignorespaces}
   {\end{adjustwidth}\vspace{0.75em}}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % HEADER & FOOTER
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{fancyhdr}
 % Header-Footer style for the first page
 \fancypagestyle{hf-first}{
@@ -212,9 +210,9 @@
 % Activating the default header-footer style
 \pagestyle{hf-general}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % FOOTNOTE HANDLING
-%------------------------------------------------------------
+%---------------------------------------------------------
 \renewcommand{\@makefntext}[1]{%
   \setlength{\parindent}{1.5em}\parskip\z@%
   \let\nextpar\relax%
@@ -236,15 +234,15 @@
   \endgroup
 }
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % BIBLIOGRAPHY/REFERENCES
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage[square,numbers,comma,sort&compress]{natbib}
 \let\openbox\relax
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % ADDITIONAL ENVIRONMENTS & COMMANDS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \renewenvironment{quote}{\begin{adjustwidth}{13mm}{13mm}}{\end{adjustwidth}}
 \newenvironment{widetext}{\begin{adjustwidth}{-13mm}{-13mm}}{\end{adjustwidth}}
 
@@ -254,18 +252,18 @@
 \RequirePackage{mdframed}
 \newmdenv[hidealllines=true, backgroundcolor=boxgray, skipabove=10pt, skipbelow=10pt, innerleftmargin=8pt, innerrightmargin=8pt, innertopmargin=10pt, innerbottommargin=10pt]{colbox}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % LISTS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{enumitem}
 
 \setlist[itemize,1]{label=$\bullet$}
 \setlist[itemize,2]{leftmargin=6mm}
 \setlist[itemize,3]{leftmargin=6mm, label=$\ast$}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % TABLES
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage{booktabs,tabularx}
 
 \newcolumntype{C}{>{\centering\arraybackslash}X}
@@ -278,9 +276,9 @@
 
 \newcommand{\ra}[1]{\renewcommand{\arraystretch}{#1}}
 
-%------------------------------------------------------------
+%---------------------------------------------------------
 % CAPTIONS & HYPERLINKS
-%------------------------------------------------------------
+%---------------------------------------------------------
 \RequirePackage[font=small,labelfont=bf,labelsep=endash]{caption}
 
 % For compatability with other classes
