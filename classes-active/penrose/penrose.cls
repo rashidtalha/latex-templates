@@ -253,6 +253,15 @@
 \newmdenv[hidealllines=true, backgroundcolor=boxgray, skipabove=10pt, skipbelow=10pt, innerleftmargin=8pt, innerrightmargin=8pt, innertopmargin=10pt, innerbottommargin=10pt]{colbox}
 
 %---------------------------------------------------------
+% TITLES (SECTIONS, ...)
+%---------------------------------------------------------
+\RequirePackage{titlesec}
+\titleformat{\section}{\bfseries\large}{\thetitle.}{0.6em}{}
+\titleformat{\subsection}{\bfseries}{\thetitle.}{0.6em}{}
+\titleformat{\subsubsection}{\bfseries}{\thetitle.}{0.6em}{}
+\titleformat{\paragraph}[runin]{\bfseries}{}{}{}[.]
+
+%---------------------------------------------------------
 % LISTS
 %---------------------------------------------------------
 \RequirePackage{enumitem}

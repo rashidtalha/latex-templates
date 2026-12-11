@@ -156,26 +156,17 @@
 \RequirePackage{titlesec}
 \newcommand{\sectionbreak}{\clearpage}
 
-\renewcommand{\thesection}{\arabic{section}}
-\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
-\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
 
 \newcommand\chaptername{Chapter}
 \titleformat{\section}[display]
-  {\thispagestyle{hf-front}\vspace*{6mm}\normalfont\Large\bfseries}
-  {\chaptername~\thetitle}
-  {10mm}
-  {\huge}
-
+  {\thispagestyle{hf-front}\vspace*{6mm}\normalfont\large\bfseries}
+  {\chaptername~\thetitle}{10mm}{\huge}
 \titlespacing*{\section}{0mm}{0mm}{22mm}
 
-\titleformat{\subsection}[hang]
-  {\Large\bfseries}{\thetitle~}
-  {2mm}{}
+\titleformat{\subsection}{\bfseries\large}{\thetitle.}{0.6em}{}
+\titleformat{\subsubsection}{\bfseries}{\thetitle.}{0.6em}{}
 
-\titleformat{\subsubsection}[hang]
-  {\large\itshape}{\thetitle~}
-  {2mm}{}
+\titleformat{\paragraph}[runin]{\bfseries}{}{}{}[.]
 
 \let\oldappendix\appendix
 \renewcommand{\appendix}{
