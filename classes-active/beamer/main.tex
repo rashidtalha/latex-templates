@@ -5,13 +5,25 @@
 %-------------------------------
 
 \usetheme{trieste}
-% OR
-% \usetheme{dulmen}
+% \usefonttheme{serif}
+
 
 %%% Modify the colorscheme (only these three colours are used)
 % \definecolor{Primary}{RGB}{33,73,33}
 % \definecolor{uWhite}{RGB}{255,255,255}
 % \definecolor{uBlack}{RGB}{0,0,0}
+
+
+%%% For a more minimal style. Just comment/uncomment
+\setbeamercolor{title}{fg=structure.fg, bg=uWhite}
+\setbeamercolor{frametitle}{fg=structure.fg, bg=uWhite}
+\setbeamercolor{block title}{fg=structure.fg, bg=uWhite}
+\setbeamercolor{block title alerted}{fg=Red, bg=uWhite}
+\setbeamercolor{block title example}{fg=Green, bg=uWhite}
+\setbeamercolor{block body}{bg=uWhite}
+\setbeamercolor{block body alerted}{bg=uWhite}
+\setbeamercolor{block body example}{bg=uWhite}
+
 
 %%% Modify the footline (can be modified locally also)
 % manages the content to the left:
@@ -19,12 +31,12 @@
 % manages the whole footline:
 % \renewcommand{\ufootlinecontent}{\ufootlineL\hfill\insertframenumber\space/\space\inserttotalframenumber}
 
+
 %-------------------------------
 % Preamble for the document
 %-------------------------------
 
 \usepackage{mpt-core}
-% \usepackage{mpt-ext}
 
 \usepackage{booktabs}
 
@@ -34,6 +46,8 @@
 \institute[ICTP]{International Centre for Theoretical Physics\\Trieste, Italy}
 
 \begin{document}
+
+\small
 
 \input{titlepage}
 \frame{\frametitle{Overview}\tableofcontents[hideallsubsections]}

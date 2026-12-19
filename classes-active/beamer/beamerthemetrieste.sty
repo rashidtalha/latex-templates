@@ -28,6 +28,7 @@
 %%%%%%%%%%%%% FONT-COLOUR SETTINGS AND NORMALISATION
 \setbeamercolor{normal text}{fg=uBlack, bg=uWhite}
 \setbeamercolor{structure}{fg=Primary, bg=normal text.bg}
+\setbeamercolor{alerted text}{fg=Red}
 
 \setbeamercolor{background canvas}{bg=normal text.bg}
 
@@ -37,17 +38,19 @@
 \setbeamercolor{frametitle}{fg=uWhite, bg=structure.fg}
 \setbeamerfont{framesubtitle}{size=\normalsize}
 
-\setbeamercolor{block title}{bg=structure.fg, fg=uWhite}
+\setbeamercolor{block title}{fg=uWhite, bg=structure.fg}
 \setbeamercolor{block body}{bg=black!10!Primary!15!background canvas.bg!90}
 
-\setbeamercolor{alerted text}{fg=Red}
-\setbeamercolor{block title alerted}{bg=Red, fg=uWhite}
+\setbeamercolor{block title alerted}{fg=uWhite, bg=Red}
 \setbeamercolor{block body alerted}{bg=black!10!Red!15!background canvas.bg!90}
+
+\setbeamercolor{block title example}{fg=uWhite, bg=Green}
+\setbeamercolor{block body example}{bg=black!10!Green!15!background canvas.bg!90}
 
 %%%%%%%%%%%%% LISTS
 \setbeamercolor{itemize item}{fg=structure.fg!90}
-\setbeamercolor{itemize subitem}{fg=structure.fg!70}
-\setbeamercolor{itemize subsubitem}{fg=structure.fg!70}
+\setbeamercolor{itemize subitem}{fg=structure.fg!80}
+\setbeamercolor{itemize subsubitem}{fg=structure.fg!80}
 \setbeamercolor{enumerate item}{fg=structure.fg}
 \setbeamercolor{enumerate subitem}{fg=structure.fg!90}
 \setbeamercolor{enumerate subsubitem}{fg=structure.fg!80}
@@ -105,7 +108,7 @@
 
 \setbeamertemplate{footline}{%
     \leavevmode%
-    \begin{beamercolorbox}[wd=\paperwidth, ht=3ex, dp=1.25ex, leftskip=2ex, rightskip=2ex]{footline}%
+    \begin{beamercolorbox}[wd=\paperwidth, ht=3.5ex, dp=1.5ex, leftskip=2ex, rightskip=2ex]{footline}%
         \usebeamerfont{footline}\ufootlinecontent%
     \end{beamercolorbox}%
     \vskip0pt%
